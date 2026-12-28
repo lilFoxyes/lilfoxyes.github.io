@@ -7,6 +7,8 @@ Personal site of Gustavo Coutinho, data engineer. React, TypeScript and Vite, bu
     npm test         # logic behind the interactive parts, and both languages in step
     npm run build    # type check, bundle and one HTML file per page, in dist/
 
+Live at https://lilfoxyes.github.io. Every push to `main` runs the tests, builds and publishes.
+
 - `src/content/en.ts` and `pt.ts` hold every text of the site. Edit there.
 - `src/lib/` holds the logic (tile wall, worker schedule, file header, style fit), with no React in it.
 - `scripts/prerender.mjs` writes each page as real HTML, so it opens without waiting for JavaScript.
