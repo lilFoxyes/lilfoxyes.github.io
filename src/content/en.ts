@@ -1,0 +1,253 @@
+import type { Content } from "./types";
+
+export const en: Content = {
+  lang: "en",
+  meta: {
+    title: "Gustavo Coutinho, data engineer",
+    description: "Data engineer in Brasília, Brazil. Collection, quality checks and modeling with Python, SQL, PostgreSQL, Airflow and Databricks.",
+  },
+  nav: { work: "Work", career: "Career", contact: "Contact", other: "Português", home: "Gustavo Coutinho", skip: "Skip to content" },
+  hero: {
+    name: "Gustavo Coutinho",
+    role: "Data engineer in Brasília, Brazil",
+    pitch: "I take data that arrives scattered, broken or locked inside an old file, and deliver it checked and modeled, ready for people to use.",
+    resume: "Resume (PDF)",
+    resumeFile: "/Gustavo_Coutinho_Data_Engineer_Resume.pdf",
+    email: "Email me",
+  },
+  wall: {
+    label: "A wall of 108 tiles that behaves like a data pipeline",
+    stages: { raw: "Raw", checked: "Checked", modelled: "Modeled" },
+    status: {
+      raw: "108 records in, in the order they arrived.",
+      checked: "12 fail the checks and are flagged.",
+      modelled: "96 fall into place. The 12 are set aside, not deleted.",
+    },
+  },
+  work: { title: "Selected work", open: "Read the case" },
+  project: {
+    problem: "The problem", role: "My part", flow: "How the data moves", results: "What came out of it",
+    change: "What I would do differently", next: "Next case", missing: "This page does not exist.",
+  },
+  workers: {
+    title: "Why the collection is asynchronous",
+    intro: "Collecting is mostly waiting for an answer. Each bar is one request, and each row is a worker that picks up the next one as soon as it is free. The striped bars are slow answers.",
+    slider: "Workers", one: "One worker", now: "With this setting", faster: "times faster", axis: "seconds",
+    note: "Simulation with 60 invented requests. Past a point, one slow answer sets the pace and more workers stop helping.",
+  },
+  firebird: {
+    title: "Read the header yourself",
+    intro: "Bytes 16 to 19 of the file say how it was written. Change them, or pick an example, and see what they mean.",
+    byte: "Byte", presets: "Examples",
+    samples: [
+      { label: "The recovered file", bytes: ["00", "40", "0D", "80"] },
+      { label: "A Firebird 3 file", bytes: ["00", "20", "0C", "80"] },
+      { label: "A Firebird 2.5 file", bytes: ["00", "10", "0B", "80"] },
+    ],
+    pageSize: "Page size", ods: "Disk structure version", release: "Firebird release", unknown: "unknown",
+    invalid: "not a valid page size",
+    note: "The numbers are stored with the smaller byte first, so 00 40 reads as 0x4000, or 16,384 bytes. A second field, with the minor version, settled it on 5.0.",
+  },
+  fit: {
+    title: "Pick a style, see who fits",
+    intro: "Each player is described by six skills. The weights say what the coach asks for, and the ranking follows.",
+    styles: { possession: "Possession", press: "High press", counter: "Counterattack" },
+    skills: { finishing: "Finishing", creation: "Chance creation", buildUp: "Build-up", carrying: "Carrying", highPress: "High press", marking: "Marking" },
+    player: "Player", ranking: "Fit, from 0 to 100", empty: "Give at least one skill some weight.",
+    note: "Invented players and simplified weights. The real model also considers cost, age, league level and games missed.",
+  },
+  assistant: {
+    title: "Also: a language model on my own PC",
+    body: "I run an assistant on a home graphics card with 8 GB of memory, with no cloud involved. Most of the work was not the model: it was what reaches it and what it is allowed to do.",
+    facts: [
+      "It searches my own notes and code by meaning and by keyword before answering.",
+      "It has nine tools, and the limits on them are enforced in code, not requested in the prompt.",
+      "It tests the functions it writes inside a sandbox with no network and no access to my files.",
+      "No change goes live if it lowers the score on a fixed 69-question exam. The current model had no failures in 67.",
+    ],
+  },
+  career: {
+    title: "Career",
+    jobs: [
+      { when: "Oct 2026 – present", what: "Research team member", where: "GEFIN, University of Brasília", note: "Data pipeline and signal processing for a physiotherapy research group." },
+      { when: "Sep 2025 – present", what: "Data engineer, freelance", where: "ABMES", note: "Responsible for the association’s data area: SIDDES and, from June to August 2026, MedScore." },
+      { when: "Jan 2025 – Sep 2026", what: "Data engineer", where: "GEP Worldwide", note: "Kept production collection pipelines running on Airflow (AWS MWAA), from the alert to the root cause and the fix." },
+      { when: "Nov 2023 – Jan 2025", what: "Data engineering intern", where: "GEP Worldwide", note: "ETL routines with Airflow and AWS." },
+      { when: "Jul 2023 – Jul 2025", what: "Technologist degree in Data Science", where: "Faculdade Senac DF", note: "With one year of undergraduate research in facial recognition." },
+    ],
+  },
+  skills: {
+    title: "Tools I work with",
+    groups: [
+      { name: "Languages", items: "Python, SQL" },
+      { name: "Data platforms", items: "PostgreSQL, Databricks, PySpark, Snowflake, Parquet" },
+      { name: "Orchestration and cloud", items: "Apache Airflow (AWS MWAA), AWS, Azure" },
+      { name: "Engineering", items: "Docker, Git, CI/CD, FastAPI, automated tests, web scraping and APIs" },
+      { name: "In production", items: "Datadog, Jira, incident handling, root-cause analysis" },
+      { name: "BI", items: "Power BI, Streamlit" },
+    ],
+  },
+  contact: {
+    title: "Have data that refuses to cooperate?",
+    body: "I am open to data engineering roles and freelance projects, remote or in Brasília. I speak Portuguese and English.",
+    built: "Built with React, TypeScript and Vite.",
+  },
+  projects: [
+    {
+      slug: "siddes",
+      title: "SIDDES",
+      summary: "Ten years of official data on Brazilian higher education, in one platform that answers in a chart instead of a spreadsheet.",
+      figure: "3.5M+", figureLabel: "records from more than 10 years",
+      context: "ABMES, freelance, since September 2025",
+      stack: ["Python", "PostgreSQL", "FastAPI", "Docker", "React"],
+      problem: [
+        "ABMES represents private universities and needs to follow the sector: courses, places, enrollments, who grows and who shrinks.",
+        "The numbers are public, but they come as large yearly files whose layout changes from one edition to the next. Before comparing two years, someone has to make them speak the same language.",
+      ],
+      role: "I look after the data side: modeling and tuning PostgreSQL, the ETL, the views that feed the dashboards and the checks before anything reaches an analyst. I built it with Yuri Cabral, who led the application and the front end.",
+      flow: [
+        { title: "Official files", note: "One large CSV set per year" },
+        { title: "Staging", note: "Every year in the same layout" },
+        { title: "Model", note: "PostgreSQL, one definition per indicator" },
+        { title: "Materialized views", note: "Heavy sums done ahead of time" },
+        { title: "API", note: "FastAPI" },
+        { title: "Dashboards", note: "React" },
+      ],
+      hard: {
+        title: "When the 2025 census arrived in a new format",
+        body: [
+          "The 2025 edition changed its columns. I wrote a converter to the layout the database already used, and then came the part that matters: proving that nothing was lost on the way.",
+          "I compared the loaded database with the original files, course by course and measure by measure: 46,124 courses in 2,550 institutions. Everything matched, except for three differences, and each one had an explanation.",
+        ],
+      },
+      table: {
+        head: ["Difference", "Why it happens"],
+        rows: [
+          ["Daytime places", "The 2025 files split full-time courses from daytime. The database adds the two, as in earlier years."],
+          ["Subject labels", "The source has stray quotation marks around some names. The model removes them."],
+          ["City of distance courses", "The database lists the city of each study center. The file lists the head office."],
+        ],
+      },
+      image: {
+        src: "/siddes-dashboard.png",
+        alt: "SIDDES course overview with four charts: growth, distribution of places, public and private by area, and the ten largest courses",
+        caption: "Course overview in SIDDES. Image published at the official launch.",
+      },
+      results: [
+        "Officially launched by ABMES and in production.",
+        "The 2025 census loaded and checked against the source, down to each course.",
+        "The comparison became a script that can be run on any new edition.",
+      ],
+      change: "I would write the comparison between source and database on the first day, not at the end. It is the test that lets everyone trust the rest.",
+      extra: {
+        title: "MedScore, June to August 2026",
+        body: "For the same association I handled the data engineering of an internal platform that analyzes the national exam for medical courses: bronze, silver and gold layers in PostgreSQL, and metrics validated against the official rules. It is internal, so there are no screens here.",
+      },
+    },
+    {
+      slug: "national-registry",
+      title: "National registry collector",
+      summary: "Every higher-education institution in Brazil, collected from a public portal that shows them one at a time.",
+      figure: "4,317", figureLabel: "institutions, active and closed",
+      context: "Client project, 2026",
+      stack: ["Python", "asyncio", "PostgreSQL", "Docker"],
+      problem: [
+        "The Ministry of Education keeps a public registry of institutions, courses and regulatory processes. It is made to be read one institution at a time, spread over several tabs.",
+        "The client needed all of it, in tables, and a way to refresh it without starting over.",
+      ],
+      role: "The whole project, from mapping the source to the delivery that the client runs on their own cloud.",
+      flow: [
+        { title: "List", note: "Active and closed institutions" },
+        { title: "Collect", note: "Asynchronous, 12 workers" },
+        { title: "Save progress", note: "Stops and resumes where it was" },
+        { title: "Check", note: "Row counts against the source" },
+        { title: "Load", note: "PostgreSQL and Excel" },
+        { title: "Deliver", note: "Docker image" },
+      ],
+      hard: {
+        title: "Lists that look complete and are not",
+        body: [
+          "Some lists return only the first 20 rows, and the history of course grades only the last five years. There is no error and no warning: the page simply looks finished.",
+          "What gave it away was comparing the number of rows collected with the total the source itself reports. A run without errors is not proof of complete data.",
+        ],
+      },
+      demo: "workers",
+      results: [
+        "First national run: 3,108 of 3,119 institutions. The other 11 failed on the portal’s own server, so they went into a list for the client instead of being hidden.",
+        "That run produced close to 700 thousand rows in five related tables, with no orphan records.",
+        "Later the closed institutions came in, and the registry reached 4,317.",
+      ],
+      change: "I would design the update run together with the first one. It came later, and its first version did not fill in new fields for institutions that were already there.",
+    },
+    {
+      slug: "database-recovery",
+      title: "Database recovery",
+      summary: "A 3.2 GB database, without the system that wrote it, turned into tables anyone can open.",
+      figure: "4.2M", figureLabel: "rows recovered, with zero errors",
+      context: "ABMES, August 2026",
+      stack: ["Python", "Firebird", "PyArrow", "Parquet"],
+      problem: [
+        "The association had a single binary file with years of its own records, and no longer had the system that opened it.",
+        "Without documentation, the first question was a basic one: what kind of file is this, and which version?",
+      ],
+      role: "The whole project, from identifying the file to the guide that lets the team repeat the extraction.",
+      flow: [
+        { title: "Header", note: "Identify engine and version" },
+        { title: "Working copy", note: "The original stays untouched" },
+        { title: "Catalog", note: "1,058 tables, 276 with data" },
+        { title: "Export", note: "In batches, so memory holds" },
+        { title: "Attachments", note: "5,447 files, 1.9 GB" },
+        { title: "Manifest", note: "What came out, table by table" },
+      ],
+      hard: {
+        title: "Four bytes that say where to start",
+        body: [
+          "A database file only opens with the right engine. The answer is in the header: two numbers give the page size and the version of the disk structure.",
+          "The attachments were another puzzle. They were stored with no name and no type, so I identified each one by its first bytes and linked it back to the row it belonged to.",
+        ],
+      },
+      demo: "firebird",
+      results: [
+        "276 tables and 4,232,998 rows in CSV and Parquet.",
+        "5,447 attachments saved as real files, linked to their records.",
+        "The full extraction runs in under four minutes and is documented step by step.",
+      ],
+      change: "I would isolate the environment before installing anything. The database driver downgraded a library that other tools on my machine depended on, and I had to undo it.",
+    },
+    {
+      slug: "scouting",
+      title: "Scouting by style of play",
+      summary: "A model that asks not whether a player is good, but whether the player fits the way a coach plays.",
+      figure: "6", figureLabel: "skills weighed against a coach’s style",
+      context: "Personal project, 2026",
+      stack: ["Python", "pandas", "Data collection", "JavaScript"],
+      problem: [
+        "A good player signed for the wrong style is an expensive mistake. Rankings by goals or average rating do not show it.",
+        "I wanted to describe how a coach plays in numbers, describe players in the same terms, and compare the two.",
+      ],
+      role: "Everything, from the question to the formulas.",
+      flow: [
+        { title: "Match statistics", note: "Per player and season" },
+        { title: "Per 90 minutes", note: "So substitutes compare fairly" },
+        { title: "Percentiles", note: "Against players in the same position" },
+        { title: "Style weights", note: "What the coach asks for" },
+        { title: "Reality check", note: "Cost, age, league, games missed" },
+        { title: "Verdict", note: "Fit, with the reasons" },
+      ],
+      hard: {
+        title: "Three bugs that were the same bug",
+        body: [
+          "In one day I found three wrong results with no error in the logs. In all of them, a lower layer had changed and a layer above it had not been rebuilt.",
+          "The files existed, had the right format and a recent date. A recent file is not an up-to-date file. Since then the order of the layers is written down, and a change rebuilds everything below it.",
+        ],
+      },
+      demo: "fit",
+      results: [
+        "I tested it on past signings, using only what was known before each one. The verdict agreed with what happened in 30 of 45 clear cases.",
+        "Most of that signal came from the player’s level. For style alone the sample is still too small to say, and the project’s documentation says so.",
+        "Every formula and weight lives in one document, with the file where it is applied.",
+      ],
+      change: "I would put the layers in an orchestrator from the start, instead of relying on running scripts in the right order.",
+    },
+  ],
+};

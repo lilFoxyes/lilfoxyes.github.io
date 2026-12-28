@@ -1,0 +1,253 @@
+import type { Content } from "./types";
+
+export const pt: Content = {
+  lang: "pt",
+  meta: {
+    title: "Gustavo Coutinho, engenheiro de dados",
+    description: "Engenheiro de dados em Brasília. Coleta, checagem de qualidade e modelagem com Python, SQL, PostgreSQL, Airflow e Databricks.",
+  },
+  nav: { work: "Projetos", career: "Trajetória", contact: "Contato", other: "English", home: "Gustavo Coutinho", skip: "Ir para o conteúdo" },
+  hero: {
+    name: "Gustavo Coutinho",
+    role: "Engenheiro de dados em Brasília",
+    pitch: "Pego dados que chegam espalhados, quebrados ou presos num arquivo antigo e entrego conferidos e modelados, prontos para usar.",
+    resume: "Currículo (PDF)",
+    resumeFile: "/Curriculo_Gustavo_Coutinho_EngDados.pdf",
+    email: "Mandar e-mail",
+  },
+  wall: {
+    label: "Um painel de 108 azulejos que funciona como um pipeline de dados",
+    stages: { raw: "Bruto", checked: "Conferido", modelled: "Modelado" },
+    status: {
+      raw: "Entram 108 registros, na ordem em que chegaram.",
+      checked: "12 não passam na conferência e ficam marcados.",
+      modelled: "96 encontram o lugar. Os 12 ficam separados, não apagados.",
+    },
+  },
+  work: { title: "Projetos", open: "Ver o projeto" },
+  project: {
+    problem: "O problema", role: "A minha parte", flow: "O caminho do dado", results: "O que saiu disso",
+    change: "O que eu faria diferente", next: "Próximo projeto", missing: "Esta página não existe.",
+  },
+  workers: {
+    title: "Por que a coleta é assíncrona",
+    intro: "Coletar é, quase o tempo todo, esperar resposta. Cada barra é um pedido, e cada linha é um coletor, que pega o próximo assim que fica livre. As barras listradas são respostas lentas.",
+    slider: "Coletores", one: "Um coletor", now: "Com esta escolha", faster: "vezes mais rápido", axis: "segundos",
+    note: "Simulação com 60 pedidos inventados. A partir de certo ponto, uma resposta lenta dita o ritmo e mais coletores já não ajudam.",
+  },
+  firebird: {
+    title: "Leia você o cabeçalho",
+    intro: "Os bytes 16 a 19 do arquivo dizem como ele foi gravado. Mude os valores, ou escolha um exemplo, e veja o que significam.",
+    byte: "Byte", presets: "Exemplos",
+    samples: [
+      { label: "O arquivo recuperado", bytes: ["00", "40", "0D", "80"] },
+      { label: "Um arquivo Firebird 3", bytes: ["00", "20", "0C", "80"] },
+      { label: "Um arquivo Firebird 2.5", bytes: ["00", "10", "0B", "80"] },
+    ],
+    pageSize: "Tamanho da página", ods: "Versão da estrutura", release: "Versão do Firebird", unknown: "desconhecida",
+    invalid: "não é um tamanho de página válido",
+    note: "O byte menor é gravado primeiro, então 00 40 se lê 0x4000, ou 16.384 bytes. Um segundo campo, com a versão menor, confirmou que era o 5.0.",
+  },
+  fit: {
+    title: "Escolha um estilo e veja quem encaixa",
+    intro: "Cada jogador é descrito por seis habilidades. Os pesos dizem o que o treinador pede, e a ordem muda junto.",
+    styles: { possession: "Posse de bola", press: "Pressão alta", counter: "Contra-ataque" },
+    skills: { finishing: "Finalização", creation: "Criação", buildUp: "Construção", carrying: "Condução", highPress: "Pressão alta", marking: "Marcação" },
+    player: "Jogador", ranking: "Encaixe, de 0 a 100", empty: "Dê peso a pelo menos uma habilidade.",
+    note: "Jogadores inventados e pesos simplificados. O modelo de verdade também olha custo, idade, nível da liga e jogos perdidos.",
+  },
+  assistant: {
+    title: "E mais: um modelo de linguagem no meu PC",
+    body: "Rodo um assistente numa placa de vídeo doméstica de 8 GB, sem nuvem. A maior parte do trabalho não foi o modelo: foi o que chega até ele e o que ele tem permissão de fazer.",
+    facts: [
+      "Antes de responder, ele busca nas minhas anotações e no meu código, por significado e por palavra.",
+      "Tem nove ferramentas, e os limites delas são impostos por código, não pedidos no texto.",
+      "Testa as funções que escreve num ambiente fechado, sem rede e sem acesso aos meus arquivos.",
+      "Nenhuma mudança vai ao ar se baixar a nota numa prova fixa de 69 perguntas. O modelo atual passou sem nenhuma falha em 67.",
+    ],
+  },
+  career: {
+    title: "Trajetória",
+    jobs: [
+      { when: "Out/2026 – atual", what: "Membro da equipe de pesquisa", where: "GEFIN, Universidade de Brasília", note: "Pipeline de dados e processamento de sinais para um grupo de pesquisa em fisioterapia." },
+      { when: "Set/2025 – atual", what: "Engenheiro de dados, freelance", where: "ABMES", note: "Responsável pela área de dados da associação: SIDDES e, de junho a agosto de 2026, MedScore." },
+      { when: "Jan/2025 – Set/2026", what: "Engenheiro de dados", where: "GEP Worldwide", note: "Mantive pipelines de coleta em produção no Airflow (AWS MWAA), do alerta à causa raiz e à correção." },
+      { when: "Nov/2023 – Jan/2025", what: "Estagiário de engenharia de dados", where: "GEP Worldwide", note: "Rotinas de ETL com Airflow e AWS." },
+      { when: "Jul/2023 – Jul/2025", what: "Tecnólogo em Ciência de Dados", where: "Faculdade Senac DF", note: "Com um ano de iniciação científica em reconhecimento facial." },
+    ],
+  },
+  skills: {
+    title: "Com o que eu trabalho",
+    groups: [
+      { name: "Linguagens", items: "Python, SQL" },
+      { name: "Plataformas de dados", items: "PostgreSQL, Databricks, PySpark, Snowflake, Parquet" },
+      { name: "Orquestração e nuvem", items: "Apache Airflow (AWS MWAA), AWS, Azure" },
+      { name: "Engenharia", items: "Docker, Git, CI/CD, FastAPI, testes automatizados, web scraping e APIs" },
+      { name: "Em produção", items: "Datadog, Jira, gestão de incidentes, análise de causa raiz" },
+      { name: "BI", items: "Power BI, Streamlit" },
+    ],
+  },
+  contact: {
+    title: "Tem um dado que não quer colaborar?",
+    body: "Estou aberto a vagas de engenharia de dados e a projetos freelance, remotos ou em Brasília. Falo português e inglês.",
+    built: "Feito com React, TypeScript e Vite.",
+  },
+  projects: [
+    {
+      slug: "siddes",
+      title: "SIDDES",
+      summary: "Dez anos de dados oficiais do ensino superior brasileiro numa plataforma que responde com gráfico, não com planilha.",
+      figure: "3,5 mi+", figureLabel: "registros de mais de 10 anos",
+      context: "ABMES, freelance, desde setembro de 2025",
+      stack: ["Python", "PostgreSQL", "FastAPI", "Docker", "React"],
+      problem: [
+        "A ABMES representa instituições particulares e precisa acompanhar o setor: cursos, vagas, matrículas, quem cresce e quem encolhe.",
+        "Os números são públicos, mas chegam em arquivos anuais enormes, e o formato muda de uma edição para outra. Antes de comparar dois anos, alguém precisa fazer os dois falarem a mesma língua.",
+      ],
+      role: "Cuido da parte de dados: modelagem e ajuste do PostgreSQL, ETL, as views que alimentam os painéis e a conferência antes de qualquer número chegar ao analista. Construí com o Yuri Cabral, que liderou a aplicação e o front.",
+      flow: [
+        { title: "Arquivos oficiais", note: "Um conjunto grande de CSV por ano" },
+        { title: "Staging", note: "Todos os anos no mesmo formato" },
+        { title: "Modelo", note: "PostgreSQL, uma definição por indicador" },
+        { title: "Views materializadas", note: "As contas pesadas já prontas" },
+        { title: "API", note: "FastAPI" },
+        { title: "Painéis", note: "React" },
+      ],
+      hard: {
+        title: "Quando o Censo 2025 chegou em outro formato",
+        body: [
+          "A edição de 2025 mudou as colunas. Escrevi um conversor para o formato que o banco já usava, e aí veio a parte que importa: provar que nada se perdeu no caminho.",
+          "Comparei o banco carregado com os arquivos originais, curso a curso e medida a medida: 46.124 cursos em 2.550 instituições. Tudo bateu, menos três diferenças, e cada uma tinha explicação.",
+        ],
+      },
+      table: {
+        head: ["Diferença", "Por que acontece"],
+        rows: [
+          ["Vagas diurnas", "Os arquivos de 2025 separam o integral do diurno. O banco soma os dois, como nos anos anteriores."],
+          ["Nome da área", "A fonte traz aspas sobrando em alguns nomes. O modelo tira."],
+          ["Município dos cursos a distância", "O banco lista o município de cada polo. O arquivo traz o da sede."],
+        ],
+      },
+      image: {
+        src: "/siddes-dashboard.png",
+        alt: "Visão geral de cursos no SIDDES com quatro gráficos: crescimento, distribuição de vagas, público e privado por área e os dez maiores cursos",
+        caption: "Visão geral de cursos no SIDDES. Imagem publicada no lançamento oficial.",
+      },
+      results: [
+        "Lançado oficialmente pela ABMES e em produção.",
+        "Censo 2025 carregado e conferido com a fonte, até o nível de cada curso.",
+        "A comparação virou um script que serve para qualquer edição nova.",
+      ],
+      change: "Eu escreveria a comparação entre fonte e banco no primeiro dia, não no fim. É o teste que faz todo mundo confiar no resto.",
+      extra: {
+        title: "MedScore, junho a agosto de 2026",
+        body: "Para a mesma associação, cuidei da engenharia de dados de uma plataforma interna que analisa o exame nacional dos cursos de medicina: camadas bronze, prata e ouro no PostgreSQL e métricas validadas contra as regras oficiais. É interna, por isso não há telas aqui.",
+      },
+    },
+    {
+      slug: "national-registry",
+      title: "Coletor do cadastro nacional",
+      summary: "Todas as instituições de ensino superior do Brasil, coletadas de um portal público que mostra uma de cada vez.",
+      figure: "4.317", figureLabel: "instituições, ativas e extintas",
+      context: "Projeto para cliente, 2026",
+      stack: ["Python", "asyncio", "PostgreSQL", "Docker"],
+      problem: [
+        "O Ministério da Educação mantém um cadastro público de instituições, cursos e processos regulatórios. Ele foi feito para consultar uma instituição por vez, em várias abas.",
+        "O cliente precisava de tudo, em tabelas, e de um jeito de atualizar sem recomeçar do zero.",
+      ],
+      role: "O projeto inteiro, do mapeamento da fonte até a entrega que o cliente roda na própria nuvem.",
+      flow: [
+        { title: "Listar", note: "Instituições ativas e extintas" },
+        { title: "Coletar", note: "Assíncrono, 12 coletores" },
+        { title: "Guardar o progresso", note: "Para e retoma de onde estava" },
+        { title: "Conferir", note: "Contagem de linhas contra a fonte" },
+        { title: "Carregar", note: "PostgreSQL e Excel" },
+        { title: "Entregar", note: "Imagem Docker" },
+      ],
+      hard: {
+        title: "Listas que parecem completas e não estão",
+        body: [
+          "Algumas listas devolvem só as 20 primeiras linhas, e o histórico de notas dos cursos, só os últimos cinco anos. Não há erro nem aviso: a página simplesmente parece pronta.",
+          "O que denunciou foi comparar as linhas coletadas com o total que a própria fonte informa. Rodar sem erro não prova que o dado está completo.",
+        ],
+      },
+      demo: "workers",
+      results: [
+        "Primeira coleta nacional: 3.108 de 3.119 instituições. As outras 11 falhavam no servidor do próprio portal, então foram para uma lista entregue ao cliente, em vez de ficarem escondidas.",
+        "Essa coleta gerou perto de 700 mil linhas em cinco tabelas ligadas, sem nenhum registro órfão.",
+        "Depois entraram as instituições extintas, e o cadastro chegou a 4.317.",
+      ],
+      change: "Eu desenharia a atualização junto com a primeira coleta. Ela veio depois, e a primeira versão não preenchia os campos novos das instituições que já estavam lá.",
+    },
+    {
+      slug: "database-recovery",
+      title: "Recuperação de um banco de dados",
+      summary: "Um banco de 3,2 GB, sem o sistema que o gravou, virou tabelas que qualquer pessoa abre.",
+      figure: "4,2 mi", figureLabel: "linhas recuperadas, com zero erros",
+      context: "ABMES, agosto de 2026",
+      stack: ["Python", "Firebird", "PyArrow", "Parquet"],
+      problem: [
+        "A associação tinha um único arquivo binário com anos dos próprios registros, e já não tinha o sistema que o abria.",
+        "Sem documentação, a primeira pergunta era básica: que tipo de arquivo é este, e de qual versão?",
+      ],
+      role: "O projeto inteiro, da identificação do arquivo ao guia que permite à equipe repetir a extração.",
+      flow: [
+        { title: "Cabeçalho", note: "Descobrir o motor e a versão" },
+        { title: "Cópia de trabalho", note: "O original fica intocado" },
+        { title: "Catálogo", note: "1.058 tabelas, 276 com dados" },
+        { title: "Exportação", note: "Em lotes, para caber na memória" },
+        { title: "Anexos", note: "5.447 arquivos, 1,9 GB" },
+        { title: "Manifesto", note: "O que saiu, tabela por tabela" },
+      ],
+      hard: {
+        title: "Quatro bytes que dizem por onde começar",
+        body: [
+          "Um arquivo de banco só abre com o motor certo. A resposta está no cabeçalho: dois números dão o tamanho da página e a versão da estrutura em disco.",
+          "Os anexos foram outro quebra-cabeça. Estavam guardados sem nome e sem tipo, então identifiquei cada um pelos primeiros bytes e liguei de volta à linha de onde saiu.",
+        ],
+      },
+      demo: "firebird",
+      results: [
+        "276 tabelas e 4.232.998 linhas em CSV e Parquet.",
+        "5.447 anexos salvos como arquivos de verdade, ligados aos seus registros.",
+        "A extração completa roda em menos de quatro minutos e está documentada passo a passo.",
+      ],
+      change: "Eu isolaria o ambiente antes de instalar qualquer coisa. O driver do banco rebaixou uma biblioteca de que outras ferramentas da minha máquina dependiam, e tive que desfazer.",
+    },
+    {
+      slug: "scouting",
+      title: "Scout por estilo de jogo",
+      summary: "Um modelo que não pergunta se o jogador é bom, e sim se ele encaixa no jeito que o treinador joga.",
+      figure: "6", figureLabel: "habilidades pesadas pelo estilo do treinador",
+      context: "Projeto pessoal, 2026",
+      stack: ["Python", "pandas", "Coleta de dados", "JavaScript"],
+      problem: [
+        "Um bom jogador contratado para o estilo errado é um erro caro. Ranking de gols ou de nota média não mostra isso.",
+        "Eu queria descrever em números como um treinador joga, descrever os jogadores nos mesmos termos e comparar os dois.",
+      ],
+      role: "Tudo, da pergunta às fórmulas.",
+      flow: [
+        { title: "Estatística de jogo", note: "Por jogador e temporada" },
+        { title: "Por 90 minutos", note: "Para o reserva competir de igual" },
+        { title: "Percentis", note: "Contra quem joga na mesma posição" },
+        { title: "Pesos do estilo", note: "O que o treinador pede" },
+        { title: "Choque de realidade", note: "Custo, idade, liga, jogos perdidos" },
+        { title: "Veredito", note: "O encaixe, com os motivos" },
+      ],
+      hard: {
+        title: "Três defeitos que eram o mesmo",
+        body: [
+          "Num dia só achei três resultados errados, sem nenhum erro no log. Nos três, uma camada de baixo tinha mudado e a de cima não tinha sido refeita.",
+          "Os arquivos existiam, no formato certo e com data recente. Arquivo recente não é arquivo atualizado. Desde então a ordem das camadas está escrita, e uma mudança refaz tudo o que vem abaixo dela.",
+        ],
+      },
+      demo: "fit",
+      results: [
+        "Testei em contratações passadas, usando só o que se sabia antes de cada uma. O veredito concordou com o que aconteceu em 30 de 45 casos claros.",
+        "A maior parte desse sinal veio do nível do jogador. Para o estilo sozinho a amostra ainda é pequena para afirmar, e a documentação do projeto diz isso.",
+        "Todas as fórmulas e pesos ficam num documento só, com o arquivo onde cada um é aplicado.",
+      ],
+      change: "Eu colocaria as camadas num orquestrador desde o começo, em vez de depender de rodar os scripts na ordem certa.",
+    },
+  ],
+};
