@@ -6,6 +6,7 @@ import { fit, PLAYERS, rank, SKILLS, STYLES, type Profile } from "../src/lib/fit
 import { actOf, recall, stem, verdict } from "../src/lib/recall";
 import { buildTiles, COLS, REJECTED, ROWS } from "../src/lib/tiles";
 import { schedule, waits } from "../src/lib/workers";
+import { langOf, mirror, pageMeta, PATHS } from "../src/site";
 
 const places = (spots: { col: number; row: number }[]) => new Set(spots.map((s) => `${s.col},${s.row}`)).size;
 
@@ -89,5 +90,22 @@ describe("content", () => {
         : typeof v;
     expect(shape(pt)).toEqual(shape(en));
     expect(pt.projects.map((p) => p.slug)).toEqual(en.projects.map((p) => p.slug));
+  });
+});
+
+describe("addresses", () => {
+  it("each page has its twin in the other language, and the twin points back", () => {
+    for (const path of PATHS) {
+      expect(PATHS).toContain(mirror(path));
+      expect(langOf(mirror(path))).not.toBe(langOf(path));
+      expect(mirror(mirror(path))).toBe(path);
+    }
+  });
+  it("within a language, no two pages share a title, a description or a preview picture", () => {
+    for (const lang of ["en", "pt"]) {
+      const paths = PATHS.filter((p) => langOf(p) === lang);
+      for (const field of ["title", "description", "preview"] as const)
+        expect(new Set(paths.map((p) => pageMeta(p)[field])).size).toBe(paths.length);
+    }
   });
 });

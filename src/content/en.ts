@@ -57,7 +57,7 @@ export const en: Content = {
     note: "Invented players and simplified weights. The real model also considers cost, age, league level and games missed.",
   },
   duty: {
-    title: "Ask it something",
+    title: "Ask her something",
     intro: "Pick a question or write your own. Before answering, she looks through the notes and checks what she may do. Change who is on duty: the notes stay the same, the permissions do not.",
     examplesLabel: "Example questions",
     examples: [
@@ -68,14 +68,14 @@ export const en: Content = {
       "How much is 15% of 3,480?",
     ],
     input: "Your question", found: "What she finds in the notes",
-    none: "No note covers this. Instead of making something up, she says it is not written down, or uses a tool.",
+    none: "No note covers this. Instead of making something up, she says she does not know or uses a tool.",
     whoLabel: "Who is on duty", who: { main: "Cloud model", backup: "Model on my PC" },
     wants: "The request",
     acts: {
-      answer: "Answer from the notes", calculate: "Work out a number", send: "Send something to someone",
+      answer: "Answer from the notes", calculate: "Do a calculation", send: "Send something to someone",
       erase: "Delete something", secret: "Show a password",
     },
-    may: "May she?",
+    may: "Is she allowed to?",
     verdicts: { free: "Yes", asks: "Only with my OK", never: "No" },
     reasons: {
       answer: { main: "Reading the notes is always allowed.", backup: "Reading the notes is always allowed." },
@@ -114,7 +114,7 @@ export const en: Content = {
       { name: "Languages", items: "Python, SQL" },
       { name: "Data platforms", items: "PostgreSQL, Databricks, PySpark, Snowflake, Parquet" },
       { name: "Orchestration and cloud", items: "Apache Airflow (AWS MWAA), AWS, Azure" },
-      { name: "Engineering", items: "Docker, Git, CI/CD, FastAPI, automated tests, web scraping and APIs" },
+      { name: "Engineering", items: "ETL, data modeling and data quality, Docker, Git, CI/CD, FastAPI, automated tests, web scraping and APIs" },
       { name: "In production", items: "Datadog, Jira, incident handling, root-cause analysis" },
       { name: "BI", items: "Power BI, Streamlit" },
     ],
@@ -128,12 +128,12 @@ export const en: Content = {
     {
       slug: "siddes",
       title: "SIDDES",
-      summary: "Ten years of official data on Brazilian higher education, in one platform that answers in a chart instead of a spreadsheet.",
+      summary: "More than ten years of official data on Brazilian higher education, in one platform that answers with a chart instead of a spreadsheet.",
       figure: "3.5M+", figureLabel: "records from more than 10 years",
       context: "ABMES, freelance, since September 2025",
       stack: ["Python", "PostgreSQL", "FastAPI", "Docker", "React"],
       problem: [
-        "ABMES represents private universities and needs to follow the sector: courses, places, enrollments, who grows and who shrinks.",
+        "ABMES represents private higher-education institutions and needs to follow the sector: degree programs, seats, enrollment, who grows and who shrinks.",
         "The numbers are public, but they come as large yearly files whose layout changes from one edition to the next. Before comparing two years, someone has to make them speak the same language.",
       ],
       role: "I look after the data side: modeling and tuning PostgreSQL, the ETL, the views that feed the dashboards and the checks before anything reaches an analyst. I built it with Yuri Cabral, who led the application and the front end.",
@@ -148,32 +148,32 @@ export const en: Content = {
       hard: {
         title: "When the 2025 census arrived in a new format",
         body: [
-          "The 2025 edition changed its columns. I wrote a converter to the layout the database already used, and then came the part that matters: proving that nothing was lost on the way.",
-          "I compared the loaded database with the original files, course by course and measure by measure: 46,124 courses in 2,550 institutions. Everything matched, except for three differences, and each one had an explanation.",
+          "The 2025 edition changed its columns. I wrote the first version of the converter to the layout the database already used, and then came the part that matters: proving that nothing was lost on the way.",
+          "I compared the loaded database with the original files, program by program and measure by measure: 46,124 degree programs in 2,550 institutions. Everything matched, except for three differences, and each one had an explanation.",
         ],
       },
       table: {
         head: ["Difference", "Why it happens"],
         rows: [
-          ["Daytime places", "The 2025 files split full-time courses from daytime. The database adds the two, as in earlier years."],
-          ["Subject labels", "The source has stray quotation marks around some names. The model removes them."],
-          ["City of distance courses", "The database lists the city of each study center. The file lists the head office."],
+          ["Daytime seats", "The 2025 files count full-day programs apart from daytime ones. The database adds the two, as in earlier years."],
+          ["Subject codes", "In the loading table the code still carries the quotation marks of the file. The model removes them before publishing."],
+          ["City of distance programs", "The database lists the city of each study center. The file lists the head office."],
         ],
       },
       image: {
         src: "/siddes-dashboard.png",
-        alt: "SIDDES course overview with four charts: growth, distribution of places, public and private by area, and the ten largest courses",
-        caption: "Course overview in SIDDES. Image published at the official launch.",
+        alt: "SIDDES program overview with four charts: growth, distribution of seats, public and private by area, and the ten largest programs",
+        caption: "Program overview in SIDDES. Image published at the official launch.",
       },
       results: [
         "Officially launched by ABMES and in production.",
-        "The 2025 census loaded and checked against the source, down to each course.",
+        "The 2025 census loaded and checked against the source, down to each program.",
         "The comparison became a script that can be run on any new edition.",
       ],
       change: "I would write the comparison between source and database on the first day, not at the end. It is the test that lets everyone trust the rest.",
       extra: {
         title: "MedScore, June to August 2026",
-        body: ["For the same association I handled the data engineering of an internal platform that analyzes the national exam for medical courses: bronze, silver and gold layers in PostgreSQL, and metrics validated against the official rules. It is internal, so there are no screens here."],
+        body: ["For the same association I handled the data engineering of an internal platform that analyzes the national exam for medical students: bronze, silver and gold layers in PostgreSQL, and metrics validated against the official rules. It is internal, so there are no screens here."],
       },
     },
     {
@@ -184,7 +184,7 @@ export const en: Content = {
       context: "Client project, 2026",
       stack: ["Python", "asyncio", "PostgreSQL", "Docker"],
       problem: [
-        "The Ministry of Education keeps a public registry of institutions, courses and regulatory processes. It is made to be read one institution at a time, spread over several tabs.",
+        "The Ministry of Education keeps a public registry of institutions, degree programs and regulatory processes. It is made to be read one institution at a time, spread over several tabs.",
         "The client needed all of it, in tables, and a way to refresh it without starting over.",
       ],
       role: "The whole project, from mapping the source to the delivery that the client runs on their own cloud.",
@@ -199,7 +199,7 @@ export const en: Content = {
       hard: {
         title: "Lists that look complete and are not",
         body: [
-          "Some lists return only the first 20 rows, and the history of course grades only the last five years. There is no error and no warning: the page simply looks finished.",
+          "Some lists return only the first 20 rows, and the history of each program’s official ratings only the last five years. There is no error and no warning: the page simply looks finished.",
           "What gave it away was comparing the number of rows collected with the total the source itself reports. A run without errors is not proof of complete data.",
         ],
       },
@@ -293,15 +293,15 @@ export const en: Content = {
         "A language assistant starts every conversation from zero. I work on more than one machine and on several projects, and I would have to explain everything again each time.",
         "It also depends on the cloud. When the usage limit runs out, the work stops with it.",
       ],
-      role: "The ideas, the rules and the final say are mine: what she keeps, what she does alone and what waits for me. The main model is Claude, by Anthropic. What we built is everything around it, and she wrote a good part of that code, including this site.",
-      flowTitle: "How a question moves",
+      role: "The ideas, the rules and the final say are mine: what she keeps, what she does alone and what waits for me. The main model is Claude, by Anthropic. What we built is everything around it. She wrote a good part of that code, and this site as well.",
+      flowTitle: "How she works",
       flow: [
-        { title: "Question", note: "From the PC or the phone" },
-        { title: "Search", note: "In the notes, by meaning and by word" },
-        { title: "Model", note: "In the cloud or on the PC" },
-        { title: "Tools", note: "Each with its own limits" },
-        { title: "My OK", note: "For anything that leaves" },
-        { title: "Lessons", note: "Back into memory" },
+        { title: "I ask", note: "From the PC or the phone" },
+        { title: "She looks it up", note: "What the notes already say about it" },
+        { title: "She uses tools", note: "Only the ones she is allowed to use" },
+        { title: "She answers", note: "With the cloud model or the one on my PC" },
+        { title: "I approve", note: "Before anything is sent, published or deleted" },
+        { title: "She learns", note: "And keeps the lesson for next time" },
       ],
       can: {
         title: "What she does",
@@ -326,7 +326,7 @@ export const en: Content = {
         "The same memory works on the PC and in the cloud, with more than 700 saved versions since August.",
         "The model on the PC has nine tools. The code it writes runs first in a sandbox, with no network and no access to my files.",
         "On an exam that really runs the code, 30 of the 32 functions it wrote worked.",
-        "No change to it goes live if it lowers the score.",
+        "No change to it goes live if it lowers the exam score.",
       ],
       change: "I would look first at what reaches the model. We spent days working on the model itself, and half of the gain came from changing what it receives.",
       extra: {

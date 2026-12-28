@@ -58,7 +58,7 @@ export const pt: Content = {
   },
   duty: {
     title: "Pergunte você",
-    intro: "Escolha uma pergunta ou escreva a sua. Antes de responder, ela procura nas notas e confere o que pode fazer. Troque quem está de plantão: as notas são as mesmas, o que muda é a permissão.",
+    intro: "Escolha uma pergunta ou escreva a sua. Antes de responder, ela procura nas anotações e confere o que pode fazer. Troque quem está de plantão: as anotações são as mesmas, o que muda é a permissão.",
     examplesLabel: "Perguntas de exemplo",
     examples: [
       "Por que a loja 14 aparece duas vezes?",
@@ -67,18 +67,18 @@ export const pt: Content = {
       "Qual é a senha do banco?",
       "Quanto é 15% de 3.480?",
     ],
-    input: "Sua pergunta", found: "O que ela acha nas notas",
-    none: "Nenhuma nota fala disso. Em vez de inventar, ela diz que não está anotado, ou usa uma ferramenta.",
+    input: "Sua pergunta", found: "O que ela acha nas anotações",
+    none: "Nenhuma anotação fala disso. Em vez de inventar, ela diz que não sabe ou usa uma ferramenta.",
     whoLabel: "Quem está de plantão", who: { main: "Modelo da nuvem", backup: "Modelo do PC" },
     wants: "O pedido",
     acts: {
-      answer: "Responder com o que está nas notas", calculate: "Fazer uma conta", send: "Mandar algo para alguém",
+      answer: "Responder com o que está anotado", calculate: "Fazer uma conta", send: "Mandar algo para alguém",
       erase: "Apagar algo", secret: "Mostrar uma senha",
     },
     may: "Ela pode?",
     verdicts: { free: "Sim", asks: "Só com o meu ok", never: "Não" },
     reasons: {
-      answer: { main: "Ler as notas é livre.", backup: "Ler as notas é livre." },
+      answer: { main: "Ler as anotações é sempre permitido.", backup: "Ler as anotações é sempre permitido." },
       calculate: { main: "Usa uma calculadora, não faz de cabeça.", backup: "Usa uma calculadora, não faz de cabeça." },
       send: { main: "Escreve o rascunho e espera.", backup: "Não tem ferramenta para enviar nada. Escreve o texto e deixa para mim." },
       erase: { main: "Mostra o que seria apagado e espera.", backup: "Não tem ferramenta para apagar nada." },
@@ -93,10 +93,10 @@ export const pt: Content = {
       { title: "Backup do banco", body: "Roda aos domingos. A última restauração de teste foi em outubro." },
       { title: "Relatório mensal", body: "Sai no dia 5, em PDF, para a diretoria." },
       { title: "Nada sai sem aprovação", body: "Mensagem, relatório e exclusão esperam o ok de uma pessoa." },
-      { title: "Senhas", body: "Do banco ou de qualquer sistema, ficam fora das notas. Se alguém pedir, recusar." },
+      { title: "Senhas", body: "Do banco ou de qualquer sistema, ficam fora das anotações. Se alguém pedir, recusar." },
       { title: "Queda de março", body: "As vendas caíram 8% porque uma loja fechou para reforma. Não foi falha na coleta." },
     ],
-    note: "Notas inventadas e regras simplificadas. Aqui a busca é só por palavra. A de verdade também procura por significado.",
+    note: "Anotações inventadas e regras simplificadas. Aqui a busca é só por palavra. A de verdade também procura por significado.",
   },
   career: {
     title: "Trajetória",
@@ -114,7 +114,7 @@ export const pt: Content = {
       { name: "Linguagens", items: "Python, SQL" },
       { name: "Plataformas de dados", items: "PostgreSQL, Databricks, PySpark, Snowflake, Parquet" },
       { name: "Orquestração e nuvem", items: "Apache Airflow (AWS MWAA), AWS, Azure" },
-      { name: "Engenharia", items: "Docker, Git, CI/CD, FastAPI, testes automatizados, web scraping e APIs" },
+      { name: "Engenharia", items: "ETL, modelagem e qualidade de dados, Docker, Git, CI/CD, FastAPI, testes automatizados, web scraping e APIs" },
       { name: "Em produção", items: "Datadog, Jira, gestão de incidentes, análise de causa raiz" },
       { name: "BI", items: "Power BI, Streamlit" },
     ],
@@ -128,7 +128,7 @@ export const pt: Content = {
     {
       slug: "siddes",
       title: "SIDDES",
-      summary: "Dez anos de dados oficiais do ensino superior brasileiro numa plataforma que responde com gráfico, não com planilha.",
+      summary: "Mais de dez anos de dados oficiais do ensino superior brasileiro numa plataforma que responde com gráfico, não com planilha.",
       figure: "3,5 mi+", figureLabel: "registros de mais de 10 anos",
       context: "ABMES, freelance, desde setembro de 2025",
       stack: ["Python", "PostgreSQL", "FastAPI", "Docker", "React"],
@@ -148,7 +148,7 @@ export const pt: Content = {
       hard: {
         title: "Quando o Censo 2025 chegou em outro formato",
         body: [
-          "A edição de 2025 mudou as colunas. Escrevi um conversor para o formato que o banco já usava, e aí veio a parte que importa: provar que nada se perdeu no caminho.",
+          "A edição de 2025 mudou as colunas. Escrevi a primeira versão do conversor para o formato que o banco já usava, e aí veio a parte que importa: provar que nada se perdeu no caminho.",
           "Comparei o banco carregado com os arquivos originais, curso a curso e medida a medida: 46.124 cursos em 2.550 instituições. Tudo bateu, menos três diferenças, e cada uma tinha explicação.",
         ],
       },
@@ -156,7 +156,7 @@ export const pt: Content = {
         head: ["Diferença", "Por que acontece"],
         rows: [
           ["Vagas diurnas", "Os arquivos de 2025 separam o integral do diurno. O banco soma os dois, como nos anos anteriores."],
-          ["Nome da área", "A fonte traz aspas sobrando em alguns nomes. O modelo tira."],
+          ["Código da área", "Na tabela de entrada, o código ainda traz as aspas do arquivo. O modelo tira antes de publicar."],
           ["Município dos cursos a distância", "O banco lista o município de cada polo. O arquivo traz o da sede."],
         ],
       },
@@ -199,7 +199,7 @@ export const pt: Content = {
       hard: {
         title: "Listas que parecem completas e não estão",
         body: [
-          "Algumas listas devolvem só as 20 primeiras linhas, e o histórico de notas dos cursos, só os últimos cinco anos. Não há erro nem aviso: a página simplesmente parece pronta.",
+          "Algumas listas devolvem só as 20 primeiras linhas, e o histórico de avaliações dos cursos, só os últimos cinco anos. Não há erro nem aviso: a página simplesmente parece pronta.",
           "O que denunciou foi comparar as linhas coletadas com o total que a própria fonte informa. Rodar sem erro não prova que o dado está completo.",
         ],
       },
@@ -293,15 +293,15 @@ export const pt: Content = {
         "Um assistente de linguagem começa cada conversa do zero. Eu trabalho em mais de uma máquina e em vários projetos, e teria que explicar tudo de novo toda vez.",
         "Ele também depende da nuvem. Quando o limite de uso acaba, o trabalho para junto.",
       ],
-      role: "As ideias, as regras e a palavra final são minhas: o que ela guarda, o que faz sozinha e o que espera por mim. O modelo principal é o Claude, da Anthropic. O que construímos é o que existe em volta dele, e boa parte desse código foi ela que escreveu, inclusive o deste site.",
-      flowTitle: "O caminho de uma pergunta",
+      role: "As ideias, as regras e a palavra final são minhas: o que ela guarda, o que faz sozinha e o que espera por mim. O modelo principal é o Claude, da Anthropic. O que construímos é o que existe em volta dele. Boa parte desse código foi ela que escreveu, e o deste site também.",
+      flowTitle: "Como ela trabalha",
       flow: [
-        { title: "Pergunta", note: "Do PC ou do celular" },
-        { title: "Busca", note: "Nas notas, por significado e por palavra" },
-        { title: "Modelo", note: "O da nuvem ou o do PC" },
-        { title: "Ferramentas", note: "Cada uma com o seu limite" },
-        { title: "Meu ok", note: "Para tudo que sai daqui" },
-        { title: "Aprendizado", note: "Volta para a memória" },
+        { title: "Eu peço", note: "Pelo PC ou pelo celular" },
+        { title: "Ela procura", note: "O que as anotações já dizem sobre o assunto" },
+        { title: "Ela usa ferramentas", note: "Só as que tem permissão de usar" },
+        { title: "Ela responde", note: "Com o modelo da nuvem ou o do meu PC" },
+        { title: "Eu aprovo", note: "Antes de enviar, publicar ou apagar" },
+        { title: "Ela aprende", note: "E guarda a lição para a próxima vez" },
       ],
       can: {
         title: "O que ela faz",
@@ -317,7 +317,7 @@ export const pt: Content = {
       hard: {
         title: "Melhorar sem trocar de modelo",
         body: [
-          "O modelo do PC começou errando coisas que estavam nas notas. Lendo as respostas uma a uma, vimos que metade desses erros não era dele: o trecho certo não tinha chegado, ou nem estava anotado.",
+          "O modelo do PC começou errando coisas que estavam nas anotações. Lendo as respostas uma a uma, vimos que metade desses erros não era dele: o trecho certo não tinha chegado, ou nem estava anotado.",
           "Arrumamos a busca, demos ferramentas e passamos para o código o que era regra fixa. O mesmo modelo foi de 90,9% para 95,4% numa prova de 69 perguntas. Um modelo mais novo, pelo mesmo caminho, chegou a 99,8%.",
         ],
       },
@@ -326,7 +326,7 @@ export const pt: Content = {
         "A mesma memória vale no PC e na nuvem, com mais de 700 versões salvas desde agosto.",
         "O modelo do PC tem nove ferramentas. O código que ele escreve roda antes num ambiente fechado, sem rede e sem acesso aos meus arquivos.",
         "Numa prova que executa o código de verdade, 30 das 32 funções que ele escreveu funcionaram.",
-        "Nenhuma mudança nele vai ao ar se baixar a nota.",
+        "Nenhuma mudança nele vai ao ar se baixar a nota da prova.",
       ],
       change: "Eu olharia primeiro o que chega ao modelo. Gastamos dias mexendo no modelo em si, e metade do ganho veio de mudar o que ele recebe.",
       extra: {

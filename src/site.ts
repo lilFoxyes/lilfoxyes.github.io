@@ -15,16 +15,19 @@ export const projectPath = (lang: Lang, slug: string) => `${homePath(lang)}work/
 
 /** The same page in the other language. */
 export function mirror(path: string): string {
-  return path.startsWith("/pt") ? path.replace(/^\/pt\/?/, "/") : `/pt${path}`;
+  return langOf(path) === "pt" ? path.replace(/^\/pt\/?/, "/") : `/pt${path}`;
 }
 
 export const langOf = (path: string): Lang => (/^\/pt(\/|$)/.test(path) ? "pt" : "en");
 
-/** Title and description of a page, used both by the prerender and when moving between pages. */
-export function pageMeta(path: string): { title: string; description: string } {
-  const t = CONTENT[langOf(path)];
-  const project = t.projects.find((p) => path.includes(`/work/${p.slug}`));
-  return project ? { title: `${project.title} · ${t.hero.name}`, description: project.summary } : t.meta;
+/** Title, description and preview picture of a page, used both by the prerender and when moving between pages. */
+export function pageMeta(path: string): { title: string; description: string; preview: string } {
+  const lang = langOf(path);
+  const t = CONTENT[lang];
+  const project = t.projects.find((p) => path.includes(`/work/${p.slug}/`));
+  return project
+    ? { title: `${project.title} · ${t.hero.name}`, description: project.summary, preview: `/preview/${lang}-${project.slug}.png` }
+    : { ...t.meta, preview: `/preview/${lang}.png` };
 }
 
 /** Every address of the site, so each one becomes a real HTML file. */
