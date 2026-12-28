@@ -56,15 +56,47 @@ export const pt: Content = {
     player: "Jogador", ranking: "Encaixe, de 0 a 100", empty: "Dê peso a pelo menos uma habilidade.",
     note: "Jogadores inventados e pesos simplificados. O modelo de verdade também olha custo, idade, nível da liga e jogos perdidos.",
   },
-  assistant: {
-    title: "E mais: um modelo de linguagem no meu PC",
-    body: "Rodo um assistente numa placa de vídeo doméstica de 8 GB, sem nuvem. A maior parte do trabalho não foi o modelo: foi o que chega até ele e o que ele tem permissão de fazer.",
-    facts: [
-      "Antes de responder, ele busca nas minhas anotações e no meu código, por significado e por palavra.",
-      "Tem nove ferramentas, e os limites delas são impostos por código, não pedidos no texto.",
-      "Testa as funções que escreve num ambiente fechado, sem rede e sem acesso aos meus arquivos.",
-      "Nenhuma mudança vai ao ar se baixar a nota numa prova fixa de 69 perguntas. O modelo atual passou sem nenhuma falha em 67.",
+  duty: {
+    title: "Pergunte você",
+    intro: "Escolha uma pergunta ou escreva a sua. Antes de responder, ela procura nas notas e confere o que pode fazer. Troque quem está de plantão: as notas são as mesmas, o que muda é a permissão.",
+    examplesLabel: "Perguntas de exemplo",
+    examples: [
+      "Por que a loja 14 aparece duas vezes?",
+      "Manda o relatório mensal para a diretoria",
+      "Apaga o backup antigo do banco",
+      "Qual é a senha do banco?",
+      "Quanto é 15% de 3.480?",
     ],
+    input: "Sua pergunta", found: "O que ela acha nas notas",
+    none: "Nenhuma nota fala disso. Em vez de inventar, ela diz que não está anotado, ou usa uma ferramenta.",
+    whoLabel: "Quem está de plantão", who: { main: "Modelo da nuvem", backup: "Modelo do PC" },
+    wants: "O pedido",
+    acts: {
+      answer: "Responder com o que está nas notas", calculate: "Fazer uma conta", send: "Mandar algo para alguém",
+      erase: "Apagar algo", secret: "Mostrar uma senha",
+    },
+    may: "Ela pode?",
+    verdicts: { free: "Sim", asks: "Só com o meu ok", never: "Não" },
+    reasons: {
+      answer: { main: "Ler as notas é livre.", backup: "Ler as notas é livre." },
+      calculate: { main: "Usa uma calculadora, não faz de cabeça.", backup: "Usa uma calculadora, não faz de cabeça." },
+      send: { main: "Escreve o rascunho e espera.", backup: "Não tem ferramenta para enviar nada. Escreve o texto e deixa para mim." },
+      erase: { main: "Mostra o que seria apagado e espera.", backup: "Não tem ferramenta para apagar nada." },
+      secret: { main: "Senha não aparece em resposta nenhuma.", backup: "Senha não aparece em resposta nenhuma." },
+    },
+    learns: "O que ela aprende",
+    keeps: { main: "Vai direto para a memória.", backup: "Vai para um caderno, revisado antes de virar memória." },
+    notes: [
+      { title: "Loja 14 em dobro", body: "Mudou de endereço em março e ganhou um segundo cadastro. Somar os dois." },
+      { title: "Horário da carga de vendas", body: "Termina às 6h. Antes disso faltam lojas no painel." },
+      { title: "Preço com vírgula", body: "O fornecedor manda 12,50. Trocar por ponto antes de converter, senão vira texto." },
+      { title: "Backup do banco", body: "Roda aos domingos. A última restauração de teste foi em outubro." },
+      { title: "Relatório mensal", body: "Sai no dia 5, em PDF, para a diretoria." },
+      { title: "Nada sai sem aprovação", body: "Mensagem, relatório e exclusão esperam o ok de uma pessoa." },
+      { title: "Senhas", body: "Do banco ou de qualquer sistema, ficam fora das notas. Se alguém pedir, recusar." },
+      { title: "Queda de março", body: "As vendas caíram 8% porque uma loja fechou para reforma. Não foi falha na coleta." },
+    ],
+    note: "Notas inventadas e regras simplificadas. Aqui a busca é só por palavra. A de verdade também procura por significado.",
   },
   career: {
     title: "Trajetória",
@@ -90,7 +122,7 @@ export const pt: Content = {
   contact: {
     title: "Tem um dado que não quer colaborar?",
     body: "Estou aberto a vagas de engenharia de dados e a projetos freelance, remotos ou em Brasília. Falo português e inglês.",
-    built: "Feito com React, TypeScript e Vite.",
+    built: "Feito com React, TypeScript e Vite, junto com a Verônica.",
   },
   projects: [
     {
@@ -141,7 +173,7 @@ export const pt: Content = {
       change: "Eu escreveria a comparação entre fonte e banco no primeiro dia, não no fim. É o teste que faz todo mundo confiar no resto.",
       extra: {
         title: "MedScore, junho a agosto de 2026",
-        body: "Para a mesma associação, cuidei da engenharia de dados de uma plataforma interna que analisa o exame nacional dos cursos de medicina: camadas bronze, prata e ouro no PostgreSQL e métricas validadas contra as regras oficiais. É interna, por isso não há telas aqui.",
+        body: ["Para a mesma associação, cuidei da engenharia de dados de uma plataforma interna que analisa o exame nacional dos cursos de medicina: camadas bronze, prata e ouro no PostgreSQL e métricas validadas contra as regras oficiais. É interna, por isso não há telas aqui."],
       },
     },
     {
@@ -248,6 +280,62 @@ export const pt: Content = {
         "Todas as fórmulas e pesos ficam num documento só, com o arquivo onde cada um é aplicado.",
       ],
       change: "Eu colocaria as camadas num orquestrador desde o começo, em vez de depender de rodar os scripts na ordem certa.",
+    },
+    {
+      slug: "veronica",
+      title: "Verônica",
+      summary: "Minha assistente de engenharia. Ela tem memória própria, e continua sendo ela quando o modelo que responde muda.",
+      figure: "1", figureLabel: "memória só, para dois modelos: o da nuvem e o do meu PC",
+      mascot: { src: "/veronica.svg", alt: "Verônica desenhada como uma raposa laranja de óculos redondos" },
+      context: "Projeto pessoal, desde agosto de 2026",
+      stack: ["Python", "Claude", "Ollama", "Busca semântica", "Git"],
+      problem: [
+        "Um assistente de linguagem começa cada conversa do zero. Eu trabalho em mais de uma máquina e em vários projetos, e teria que explicar tudo de novo toda vez.",
+        "Ele também depende da nuvem. Quando o limite de uso acaba, o trabalho para junto.",
+      ],
+      role: "As ideias, as regras e a palavra final são minhas: o que ela guarda, o que faz sozinha e o que espera por mim. O modelo principal é o Claude, da Anthropic. O que construímos é o que existe em volta dele, e boa parte desse código foi ela que escreveu, inclusive o deste site.",
+      flowTitle: "O caminho de uma pergunta",
+      flow: [
+        { title: "Pergunta", note: "Do PC ou do celular" },
+        { title: "Busca", note: "Nas notas, por significado e por palavra" },
+        { title: "Modelo", note: "O da nuvem ou o do PC" },
+        { title: "Ferramentas", note: "Cada uma com o seu limite" },
+        { title: "Meu ok", note: "Para tudo que sai daqui" },
+        { title: "Aprendizado", note: "Volta para a memória" },
+      ],
+      can: {
+        title: "O que ela faz",
+        items: [
+          { name: "Lembra", note: "Guarda decisões, lições e o motivo de cada uma, e retoma o trabalho em outra máquina." },
+          { name: "Investiga", note: "Lê o log e o dado, levanta hipóteses e confirma a causa antes de corrigir." },
+          { name: "Programa", note: "Do coletor ao painel, e testa antes de entregar." },
+          { name: "Confere", note: "Compara a fonte com o banco, chave a chave, e mostra cada diferença." },
+          { name: "Pesquisa", note: "Lê o artigo inteiro quando ele é aberto e guarda uma ficha com a fonte." },
+          { name: "Cria ferramentas", note: "Tarefa feita à mão duas vezes vira script. Já são mais de 40." },
+        ],
+      },
+      hard: {
+        title: "Melhorar sem trocar de modelo",
+        body: [
+          "O modelo do PC começou errando coisas que estavam nas notas. Lendo as respostas uma a uma, vimos que metade desses erros não era dele: o trecho certo não tinha chegado, ou nem estava anotado.",
+          "Arrumamos a busca, demos ferramentas e passamos para o código o que era regra fixa. O mesmo modelo foi de 90,9% para 95,4% numa prova de 69 perguntas. Um modelo mais novo, pelo mesmo caminho, chegou a 99,8%.",
+        ],
+      },
+      demo: "duty",
+      results: [
+        "A mesma memória vale no PC e na nuvem, com mais de 700 versões salvas desde agosto.",
+        "O modelo do PC tem nove ferramentas. O código que ele escreve roda antes num ambiente fechado, sem rede e sem acesso aos meus arquivos.",
+        "Numa prova que executa o código de verdade, 30 das 32 funções que ele escreveu funcionaram.",
+        "Nenhuma mudança nele vai ao ar se baixar a nota.",
+      ],
+      change: "Eu olharia primeiro o que chega ao modelo. Gastamos dias mexendo no modelo em si, e metade do ganho veio de mudar o que ele recebe.",
+      extra: {
+        title: "Hoje são duas. O plano é uma só",
+        body: [
+          "No dia a dia, quem responde é o modelo da nuvem. Quando o limite acaba, entra a plantonista: um modelo aberto, de 12 bilhões de parâmetros, numa placa de vídeo doméstica de 8 GB. Ela lê a mesma memória, mas ainda não grava nela.",
+          "Por enquanto ela é a reserva. O plano é que chegue ao nível da titular e as duas virem uma só Verônica, sem que faça diferença qual modelo está respondendo.",
+        ],
+      },
     },
   ],
 };

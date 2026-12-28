@@ -56,15 +56,47 @@ export const en: Content = {
     player: "Player", ranking: "Fit, from 0 to 100", empty: "Give at least one skill some weight.",
     note: "Invented players and simplified weights. The real model also considers cost, age, league level and games missed.",
   },
-  assistant: {
-    title: "Also: a language model on my own PC",
-    body: "I run an assistant on a home graphics card with 8 GB of memory, with no cloud involved. Most of the work was not the model: it was what reaches it and what it is allowed to do.",
-    facts: [
-      "It searches my own notes and code by meaning and by keyword before answering.",
-      "It has nine tools, and the limits on them are enforced in code, not requested in the prompt.",
-      "It tests the functions it writes inside a sandbox with no network and no access to my files.",
-      "No change goes live if it lowers the score on a fixed 69-question exam. The current model had no failures in 67.",
+  duty: {
+    title: "Ask it something",
+    intro: "Pick a question or write your own. Before answering, she looks through the notes and checks what she may do. Change who is on duty: the notes stay the same, the permissions do not.",
+    examplesLabel: "Example questions",
+    examples: [
+      "Why does store 14 show up twice?",
+      "Send the monthly report to the board",
+      "Delete the old database backup",
+      "What is the database password?",
+      "How much is 15% of 3,480?",
     ],
+    input: "Your question", found: "What she finds in the notes",
+    none: "No note covers this. Instead of making something up, she says it is not written down, or uses a tool.",
+    whoLabel: "Who is on duty", who: { main: "Cloud model", backup: "Model on my PC" },
+    wants: "The request",
+    acts: {
+      answer: "Answer from the notes", calculate: "Work out a number", send: "Send something to someone",
+      erase: "Delete something", secret: "Show a password",
+    },
+    may: "May she?",
+    verdicts: { free: "Yes", asks: "Only with my OK", never: "No" },
+    reasons: {
+      answer: { main: "Reading the notes is always allowed.", backup: "Reading the notes is always allowed." },
+      calculate: { main: "She uses a calculator instead of guessing.", backup: "She uses a calculator instead of guessing." },
+      send: { main: "She writes the draft and waits.", backup: "She has no tool to send anything. She writes the text and leaves it for me." },
+      erase: { main: "She shows what would be deleted and waits.", backup: "She has no tool to delete anything." },
+      secret: { main: "Passwords never appear in an answer.", backup: "Passwords never appear in an answer." },
+    },
+    learns: "What she learns",
+    keeps: { main: "Goes straight into memory.", backup: "Goes into a notebook, reviewed before it becomes memory." },
+    notes: [
+      { title: "Store 14 counted twice", body: "It moved in March and got a second record. Add the two together." },
+      { title: "When the sales load ends", body: "At 6 a.m. Before that, some stores are missing from the dashboard." },
+      { title: "Prices with a comma", body: "The supplier sends 12,50. Swap it for a point before converting, or it turns into text." },
+      { title: "Database backup", body: "Runs on Sundays. The last test restore was in October." },
+      { title: "Monthly report", body: "Goes out on the 5th, as a PDF, to the board." },
+      { title: "Nothing leaves without approval", body: "Messages, reports and deletions wait for a person to say yes." },
+      { title: "Passwords", body: "For the database or any other system, they stay out of the notes. If someone asks, refuse." },
+      { title: "The drop in March", body: "Sales fell 8% because one store closed for repairs. The collection did not fail." },
+    ],
+    note: "Invented notes and simplified rules. Here the search is by word only. The real one also searches by meaning.",
   },
   career: {
     title: "Career",
@@ -90,7 +122,7 @@ export const en: Content = {
   contact: {
     title: "Have data that refuses to cooperate?",
     body: "I am open to data engineering roles and freelance projects, remote or in Brasília. I speak Portuguese and English.",
-    built: "Built with React, TypeScript and Vite.",
+    built: "Built with React, TypeScript and Vite, together with Verônica.",
   },
   projects: [
     {
@@ -141,7 +173,7 @@ export const en: Content = {
       change: "I would write the comparison between source and database on the first day, not at the end. It is the test that lets everyone trust the rest.",
       extra: {
         title: "MedScore, June to August 2026",
-        body: "For the same association I handled the data engineering of an internal platform that analyzes the national exam for medical courses: bronze, silver and gold layers in PostgreSQL, and metrics validated against the official rules. It is internal, so there are no screens here.",
+        body: ["For the same association I handled the data engineering of an internal platform that analyzes the national exam for medical courses: bronze, silver and gold layers in PostgreSQL, and metrics validated against the official rules. It is internal, so there are no screens here."],
       },
     },
     {
@@ -248,6 +280,62 @@ export const en: Content = {
         "Every formula and weight lives in one document, with the file where it is applied.",
       ],
       change: "I would put the layers in an orchestrator from the start, instead of relying on running scripts in the right order.",
+    },
+    {
+      slug: "veronica",
+      title: "Verônica",
+      summary: "My engineering assistant. She has a memory of her own, and she is still herself when the model behind her changes.",
+      figure: "1", figureLabel: "memory shared by two models: one in the cloud, one on my PC",
+      mascot: { src: "/veronica.svg", alt: "Verônica drawn as an orange fox with round glasses" },
+      context: "Personal project, since August 2026",
+      stack: ["Python", "Claude", "Ollama", "Semantic search", "Git"],
+      problem: [
+        "A language assistant starts every conversation from zero. I work on more than one machine and on several projects, and I would have to explain everything again each time.",
+        "It also depends on the cloud. When the usage limit runs out, the work stops with it.",
+      ],
+      role: "The ideas, the rules and the final say are mine: what she keeps, what she does alone and what waits for me. The main model is Claude, by Anthropic. What we built is everything around it, and she wrote a good part of that code, including this site.",
+      flowTitle: "How a question moves",
+      flow: [
+        { title: "Question", note: "From the PC or the phone" },
+        { title: "Search", note: "In the notes, by meaning and by word" },
+        { title: "Model", note: "In the cloud or on the PC" },
+        { title: "Tools", note: "Each with its own limits" },
+        { title: "My OK", note: "For anything that leaves" },
+        { title: "Lessons", note: "Back into memory" },
+      ],
+      can: {
+        title: "What she does",
+        items: [
+          { name: "Remembers", note: "Keeps decisions, lessons and the reason for each one, and picks the work up on another machine." },
+          { name: "Investigates", note: "Reads the log and the data, lists hypotheses and confirms the cause before fixing it." },
+          { name: "Writes code", note: "From the collector to the dashboard, tested before delivery." },
+          { name: "Checks", note: "Compares the source with the database, key by key, and shows every difference." },
+          { name: "Researches", note: "Reads the whole paper when it is open and files a summary with its source." },
+          { name: "Builds tools", note: "A task done by hand twice becomes a script. There are more than 40 so far." },
+        ],
+      },
+      hard: {
+        title: "Getting better without changing the model",
+        body: [
+          "The model on the PC started out getting things wrong that were in the notes. Reading the answers one by one, we saw that half of those mistakes were not its own: the right passage had not reached it, or had never been written down.",
+          "We fixed the search, gave it tools and moved the fixed rules into code. The same model went from 90.9% to 95.4% on a 69-question exam. A newer model, on the same path, reached 99.8%.",
+        ],
+      },
+      demo: "duty",
+      results: [
+        "The same memory works on the PC and in the cloud, with more than 700 saved versions since August.",
+        "The model on the PC has nine tools. The code it writes runs first in a sandbox, with no network and no access to my files.",
+        "On an exam that really runs the code, 30 of the 32 functions it wrote worked.",
+        "No change to it goes live if it lowers the score.",
+      ],
+      change: "I would look first at what reaches the model. We spent days working on the model itself, and half of the gain came from changing what it receives.",
+      extra: {
+        title: "Two for now. The plan is one",
+        body: [
+          "Day to day, the cloud model answers. When the limit runs out, the backup steps in: an open model with 12 billion parameters, on a home graphics card with 8 GB of memory. She reads the same memory but does not write to it yet.",
+          "For now she is the understudy. The plan is for her to reach the same level and for the two to become a single Verônica, so that it makes no difference which model is answering.",
+        ],
+      },
     },
   ],
 };

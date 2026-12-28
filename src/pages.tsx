@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { Duty } from "./components/Duty";
 import { HeaderReader } from "./components/HeaderReader";
 import { StyleFit } from "./components/StyleFit";
 import { Wall } from "./components/Wall";
@@ -43,14 +44,6 @@ export function Home({ t }: { t: Content }) {
         </ul>
       </section>
 
-      <section className="band tint split">
-        <div>
-          <h2 className="big">{t.assistant.title}</h2>
-          <p>{t.assistant.body}</p>
-        </div>
-        <ul className="facts">{t.assistant.facts.map((f) => <li key={f}>{f}</li>)}</ul>
-      </section>
-
       <section className="band" id="career">
         <h2 className="big">{t.career.title}</h2>
         <ol className="jobs">
@@ -78,6 +71,7 @@ function Demo({ kind, t }: { kind: Project["demo"]; t: Content }) {
   if (kind === "workers") return <Workers text={t.workers} lang={t.lang} />;
   if (kind === "firebird") return <HeaderReader text={t.firebird} lang={t.lang} />;
   if (kind === "fit") return <StyleFit text={t.fit} />;
+  if (kind === "duty") return <Duty text={t.duty} />;
   return null;
 }
 
@@ -92,7 +86,10 @@ export function Case({ t, project: p }: { t: Content; project: Project }) {
           <p>{p.context}</p>
           <p>{p.stack.join(", ")}</p>
         </div>
-        <p className="figure"><b>{p.figure}</b> <span>{p.figureLabel}</span></p>
+        <div>
+          {p.mascot && <img className="mascot" src={p.mascot.src} alt={p.mascot.alt} width={192} height={174} />}
+          <p className="figure"><b>{p.figure}</b> <span>{p.figureLabel}</span></p>
+        </div>
       </header>
 
       <div className="band case">
@@ -105,11 +102,17 @@ export function Case({ t, project: p }: { t: Content; project: Project }) {
           <p>{p.role}</p>
         </section>
         <section className="wide">
-          <h2>{t.project.flow}</h2>
+          <h2>{p.flowTitle ?? t.project.flow}</h2>
           <ol className="flow">
             {p.flow.map((s) => <li key={s.title}><b>{s.title}</b><span>{s.note}</span></li>)}
           </ol>
         </section>
+        {p.can && (
+          <section className="wide">
+            <h2>{p.can.title}</h2>
+            <dl className="skills">{p.can.items.map((c) => <div key={c.name}><dt>{c.name}</dt><dd>{c.note}</dd></div>)}</dl>
+          </section>
+        )}
         <section className={p.table ? "" : "wide text"}>
           <h2>{p.hard.title}</h2>
           {p.hard.body.map((x) => <p key={x}>{x}</p>)}
@@ -135,9 +138,9 @@ export function Case({ t, project: p }: { t: Content; project: Project }) {
           <p>{p.change}</p>
         </section>
         {p.extra && (
-          <section>
+          <section className={p.extra.body.length > 1 ? "wide text" : ""}>
             <h2>{p.extra.title}</h2>
-            <p>{p.extra.body}</p>
+            {p.extra.body.map((x) => <p key={x}>{x}</p>)}
           </section>
         )}
       </div>

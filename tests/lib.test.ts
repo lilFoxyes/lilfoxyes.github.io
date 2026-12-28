@@ -3,6 +3,7 @@ import { en } from "../src/content/en";
 import { pt } from "../src/content/pt";
 import { readHeader } from "../src/lib/firebird";
 import { fit, PLAYERS, rank, SKILLS, STYLES, type Profile } from "../src/lib/fit";
+import { actOf, recall, stem, verdict } from "../src/lib/recall";
 import { buildTiles, COLS, REJECTED, ROWS } from "../src/lib/tiles";
 import { schedule, waits } from "../src/lib/workers";
 
@@ -51,6 +52,32 @@ describe("fit", () => {
   });
   it("a different style puts a different player on top", () => {
     expect(new Set(Object.values(STYLES).map((s) => rank(s)[0].name)).size).toBe(3);
+  });
+});
+
+describe("recall", () => {
+  const first = (q: string, notes: { title: string; body: string }[]) => notes.indexOf(recall(q, notes)[0]?.note);
+  it("meets a word in the plural and without accents", () => {
+    expect(stem("lojas")).toBe(stem("Loja"));
+    expect(stem("relatórios")).toBe(stem("relatorio"));
+    expect(stem("mensal")).not.toBe(stem("mensagem"));
+    expect(stem("the")).toBeNull();
+  });
+  it("answers the five examples the same way in both languages", () => {
+    for (const { duty } of [pt, en]) {
+      expect(duty.examples.map((q) => first(q, duty.notes))).toEqual([0, 4, 3, 6, -1]);
+      expect(duty.examples.map(actOf)).toEqual(["answer", "send", "erase", "secret", "calculate"]);
+    }
+  });
+  it("says nothing when no note covers it", () => {
+    expect(recall("Quem ganhou o jogo ontem?", pt.duty.notes)).toEqual([]);
+    expect(recall("", pt.duty.notes)).toEqual([]);
+  });
+  it("takes the riskiest reading and never shows a password", () => {
+    expect(actOf("Manda a senha do banco para mim")).toBe("secret");
+    expect(actOf("Apaga e envia")).toBe("erase");
+    expect([verdict("secret", "main"), verdict("secret", "backup")]).toEqual(["never", "never"]);
+    expect([verdict("send", "main"), verdict("send", "backup")]).toEqual(["asks", "never"]);
   });
 });
 

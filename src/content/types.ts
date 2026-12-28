@@ -1,7 +1,8 @@
 import type { Skill } from "../lib/fit";
+import type { Act, Duty, Note, Verdict } from "../lib/recall";
 
 export type Lang = "en" | "pt";
-export type Demo = "workers" | "firebird" | "fit";
+export type Demo = "workers" | "firebird" | "fit" | "duty";
 
 export interface Project {
   slug: string;
@@ -9,18 +10,21 @@ export interface Project {
   summary: string;
   figure: string;
   figureLabel: string;
+  mascot?: { src: string; alt: string };
   context: string;
   stack: string[];
   problem: string[];
   role: string;
+  flowTitle?: string;
   flow: { title: string; note: string }[];
+  can?: { title: string; items: { name: string; note: string }[] };
   hard: { title: string; body: string[] };
   demo?: Demo;
   table?: { head: string[]; rows: string[][] };
   image?: { src: string; alt: string; caption: string };
   results: string[];
   change: string;
-  extra?: { title: string; body: string };
+  extra?: { title: string; body: string[] };
 }
 
 export interface Content {
@@ -46,7 +50,12 @@ export interface Content {
     title: string; intro: string; styles: { possession: string; press: string; counter: string }; skills: Record<Skill, string>;
     player: string; ranking: string; empty: string; note: string;
   };
-  assistant: { title: string; body: string; facts: string[] };
+  duty: {
+    title: string; intro: string; examplesLabel: string; examples: string[]; input: string; found: string; none: string;
+    whoLabel: string; who: Record<Duty, string>; wants: string; acts: Record<Act, string>; may: string;
+    verdicts: Record<Verdict, string>; reasons: Record<Act, Record<Duty, string>>; learns: string; keeps: Record<Duty, string>;
+    notes: Note[]; note: string;
+  };
   career: { title: string; jobs: { when: string; what: string; where: string; note: string }[] };
   skills: { title: string; groups: { name: string; items: string }[] };
   contact: { title: string; body: string; built: string };
